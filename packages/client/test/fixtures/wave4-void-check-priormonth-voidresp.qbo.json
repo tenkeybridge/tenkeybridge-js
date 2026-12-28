@@ -1,0 +1,47 @@
+{
+ "method": "POST",
+ "path": "purchase?operation=void",
+ "status": 200,
+ "response": {
+  "Purchase": {
+   "Id": "8A9-1790799408",
+   "SyncToken": "1790799438",
+   "MetaData": {
+    "CreateTime": "2026-09-30T14:16:48-07:00",
+    "LastUpdatedTime": "2026-09-30T14:17:18-07:00"
+   },
+   "sparse": false,
+   "domain": "QBO",
+   "AccountRef": {
+    "value": "8000001E-1790716499",
+    "name": "Checking"
+   },
+   "EntityRef": {
+    "value": "80000060-1790799102",
+    "name": "TKBW4 Vend B"
+   },
+   "TxnDate": "2026-08-14",
+   "PrivateNote": "VOID: TKBW4 priormonth GJE, RGJE created on 09/30/2026",
+   "Line": [
+    {
+     "Id": "8AB-1790799408",
+     "LineNum": 1,
+     "DetailType": "AccountBasedExpenseLineDetail",
+     "Amount": 0,
+     "AccountBasedExpenseLineDetail": {
+      "AccountRef": {
+       "value": "8000000F-1790710134",
+       "name": "Office Supplies"
+      }
+     },
+     "Description": "TKBW4 priormonth"
+    }
+   ],
+   "TotalAmt": 0,
+   "PrintStatus": "PrintComplete",
+   "PaymentType": "Check",
+   "Credit": false
+  },
+  "time": "2026-09-30T20:17:18.170Z"
+ }
+}

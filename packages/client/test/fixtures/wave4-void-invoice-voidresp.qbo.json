@@ -1,0 +1,76 @@
+{
+ "method": "POST",
+ "path": "invoice?operation=void",
+ "status": 200,
+ "response": {
+  "Invoice": {
+   "Id": "8C7-1790799705",
+   "SyncToken": "1790799705",
+   "MetaData": {
+    "CreateTime": "2026-09-30T14:21:45-07:00",
+    "LastUpdatedTime": "2026-09-30T14:21:45-07:00"
+   },
+   "sparse": false,
+   "domain": "QBO",
+   "CustomerRef": {
+    "value": "8000005C-1790798769",
+    "name": "TKBW4 Cust A"
+   },
+   "TxnDate": "2026-09-30",
+   "DocNumber": "TKBW4-INV3",
+   "DueDate": "2026-09-30",
+   "ShipDate": "2026-09-30",
+   "PrivateNote": "VOID: TKBW4 private memo",
+   "TotalAmt": 0,
+   "Balance": 0,
+   "TxnTaxDetail": {
+    "TotalTax": 0,
+    "TxnTaxCodeRef": {
+     "value": "80000001-1790710259",
+     "name": "ExampleCo County Tax"
+    },
+    "TaxLine": [
+     {
+      "Amount": 0,
+      "TaxLineDetail": {
+       "TaxRateRef": {
+        "value": "80000001-1790710259",
+        "name": "ExampleCo County Tax"
+       },
+       "TaxPercent": 7.5
+      }
+     }
+    ]
+   },
+   "Line": [
+    {
+     "Id": "8C9-1790799705",
+     "LineNum": 1,
+     "DetailType": "SalesItemLineDetail",
+     "Amount": 0,
+     "Description": "TKBW4 line",
+     "SalesItemLineDetail": {
+      "ItemRef": {
+       "value": "80000003-1790716504",
+       "name": "Lawn Mowing"
+      },
+      "Qty": 0,
+      "UnitPrice": 33,
+      "TaxCodeRef": {
+       "value": "80000002-1790710122",
+       "name": "Non"
+      }
+     }
+    }
+   ],
+   "CustomField": [
+    {
+     "Name": "TKBW4 Probe Customer",
+     "Type": "StringType",
+     "StringValue": "m3"
+    }
+   ]
+  },
+  "time": "2026-09-30T20:21:46.096Z"
+ }
+}
