@@ -544,6 +544,7 @@ export interface Vendor extends QboEntityBase {
   TaxIdentifier?: unknown;
   Vendor1099?: unknown;
   AcctNum?: string;
+  TermRef?: Ref;
   Balance?: number;
   CustomField?: CustomField[];
   CurrencyRef?: Ref;

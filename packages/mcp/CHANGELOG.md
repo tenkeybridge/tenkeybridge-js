@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.2 - 2026-12-29
+
+### Added
+
+- The entity catalog lists `Vendor.TermRef`, and the `Bill.DueDate` and `Bill.SalesTermRef` notes say when
+  Desktop computes the due date from the terms.
+- `server.json` and `mcpName` (`com.tenkeybridge/mcp`), so the server can be listed in the official MCP Registry.
+
 ## 0.10.1 - 2026-12-04
 
 ### Added

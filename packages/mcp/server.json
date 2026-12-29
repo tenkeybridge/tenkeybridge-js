@@ -1,0 +1,70 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.tenkeybridge/mcp",
+  "title": "TenkeyBridge",
+  "description": "QuickBooks Desktop and Enterprise for AI agents, through a QuickBooks Online-compatible API.",
+  "websiteUrl": "https://tenkeybridge.com",
+  "repository": {
+    "url": "https://github.com/tenkeybridge/tenkeybridge-js",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "version": "0.10.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@tenkeybridge/mcp",
+      "version": "0.10.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TKB_COMPANY_ID",
+          "description": "Company ID of the connected company file, shown in the TenkeyBridge portal.",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "TKB_CLIENT_ID",
+          "description": "OAuth client id from the TenkeyBridge portal.",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "TKB_CLIENT_SECRET",
+          "description": "OAuth client secret from the TenkeyBridge portal.",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "TKB_REFRESH_TOKEN",
+          "description": "Refresh token from the OAuth code flow. The server stores each rotated token on disk.",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "TKB_ACCESS_TOKEN",
+          "description": "Static access token, used in place of the client id, client secret and refresh token.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "TKB_TOKEN_FILE",
+          "description": "Where rotated refresh tokens are stored. Default: ~/.tenkeybridge/mcp-tokens-<companyId>.json.",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "TKB_BASE_URL",
+          "description": "Gateway URL override. Default: https://api.tenkeybridge.com.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

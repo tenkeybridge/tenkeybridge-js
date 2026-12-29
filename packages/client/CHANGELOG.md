@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2 - 2026-12-29
+
+### Added
+
+- `Vendor.TermRef`: the vendor's default terms (Desktop `TermsRef`), on create, update and read.
+
 ## 0.10.1 - 2026-12-04
 
 ### Added

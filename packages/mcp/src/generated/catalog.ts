@@ -235,7 +235,8 @@ export const CATALOG: Record<string, CatalogEntry> = {
       },
       {
         "qbo": "DueDate",
-        "support": "full"
+        "support": "full",
+        "note": "Desktop lets terms win: a request that carries SalesTermRef on create, or changes it on update, gets the DueDate computed from the terms and any DueDate sent with it is ignored. Without that, the DueDate you send is stored. An update sends TxnDate and DueDate to Desktop only when they differ from the stored ones, so other updates keep a date set by hand. Changing TxnDate recomputes DueDate (from the terms, or the company's bills-are-due preference) unless the same update changes DueDate (proven live, 2026-12-28)."
       },
       {
         "qbo": "DocNumber",
@@ -245,7 +246,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       {
         "qbo": "SalesTermRef",
         "support": "full",
-        "note": "Desktop TermsRef."
+        "note": "Desktop TermsRef. Omitted on create, the vendor's terms are copied onto the bill. Sending it recomputes DueDate (see DueDate); an update sends it to Desktop only when it names different terms from the stored ones, so echoing the current terms changes nothing."
       },
       {
         "qbo": "PrivateNote",
@@ -904,7 +905,8 @@ export const CATALOG: Record<string, CatalogEntry> = {
       },
       {
         "qbo": "DueDate",
-        "support": "full"
+        "support": "full",
+        "note": "A DueDate you send wins over the terms. An update keeps the stored date unless you send a new one, so changing SalesTermRef or TxnDate does not recompute it (proven live, 2026-12-28): send DueDate to move it."
       },
       {
         "qbo": "PrivateNote",
@@ -1543,7 +1545,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       {
         "qbo": "DueDate",
         "support": "full",
-        "note": "Desktop has one estimate due date, which is also QBO's ExpirationDate; both names read back with the same value. Sending both with different values: on update the one that differs from the current record wins (ExpirationDate if both changed); on create ExpirationDate wins."
+        "note": "Desktop has one estimate due date, which is also QBO's ExpirationDate; both names read back with the same value. Sending both with different values: on update the one that differs from the current record wins (ExpirationDate if both changed); on create ExpirationDate wins. A date you send wins over the terms. Changing SalesTermRef or TxnDate on an update without sending a date recomputes it from the terms; other updates keep a date set by hand (proven live, 2026-12-28)."
       },
       {
         "qbo": "ExpirationDate",
@@ -1842,7 +1844,8 @@ export const CATALOG: Record<string, CatalogEntry> = {
       },
       {
         "qbo": "DueDate",
-        "support": "full"
+        "support": "full",
+        "note": "A DueDate you send wins over the terms. An update keeps the stored date unless you send a new one, so changing SalesTermRef or TxnDate does not recompute it (proven live, 2026-12-28): send DueDate to move it."
       },
       {
         "qbo": "PrivateNote",
@@ -2711,7 +2714,8 @@ export const CATALOG: Record<string, CatalogEntry> = {
       },
       {
         "qbo": "DueDate",
-        "support": "full"
+        "support": "full",
+        "note": "An update keeps the stored date unless you send a new one, so changing TxnDate does not recompute it (proven live, 2026-12-28)."
       },
       {
         "qbo": "ExpectedDate",
@@ -3927,6 +3931,11 @@ export const CATALOG: Record<string, CatalogEntry> = {
       {
         "qbo": "AcctNum",
         "support": "full"
+      },
+      {
+        "qbo": "TermRef",
+        "support": "full",
+        "note": "Desktop TermsRef: the vendor's default terms, copied onto new bills. Read, create and update."
       },
       {
         "qbo": "Balance",
