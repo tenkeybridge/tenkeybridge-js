@@ -1,5 +1,7 @@
 # TenkeyBridge for JavaScript
 
+[![TenkeyBridge MCP server](https://glama.ai/mcp/servers/tenkeybridge/tenkeybridge-js/badges/score.svg)](https://glama.ai/mcp/servers/tenkeybridge/tenkeybridge-js)
+
 [TenkeyBridge](https://tenkeybridge.com) gives QuickBooks Desktop and Enterprise the same REST API as QuickBooks Online. This repository holds the source of its two npm packages.
 
 | Package | What it is | Install |
@@ -16,6 +18,21 @@ Real company files connect through the QuickBooks Web Connector (nothing to inst
 - Docs: <https://docs.tenkeybridge.com>
 - What is supported, per entity and field: <https://docs.tenkeybridge.com/compatibility/>
 
+## Run the MCP server in Docker
+
+```sh
+docker build -t tenkeybridge-mcp .
+docker run -i --rm -v tenkeybridge-tokens:/home/node/.tenkeybridge \
+  -e TKB_COMPANY_ID -e TKB_CLIENT_ID -e TKB_CLIENT_SECRET -e TKB_REFRESH_TOKEN \
+  tenkeybridge-mcp
+```
+
+Keep the volume: every token refresh returns a new refresh token, and the server stores the latest one there. The variables are described in the [MCP server README](packages/mcp#environment).
+
+## Listed on Glama
+
+The MCP server has a [page on Glama](https://glama.ai/mcp/servers/tenkeybridge/tenkeybridge-js), where you can browse its tools, see its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## Working on the code
 
 ```sh
@@ -29,6 +46,10 @@ Node 18.17 or later.
 ## Questions, bugs and changes
 
 This repository is a mirror. The packages are developed in TenkeyBridge's main repository and copied here at each release, so pull requests cannot be merged here directly. Send bug reports, questions and patches to <hello@tenkeybridge.com> and we will carry them over.
+
+## Security
+
+Report a security problem to <hello@tenkeybridge.com>. Please do not put the details anywhere public first.
 
 ## License
 
